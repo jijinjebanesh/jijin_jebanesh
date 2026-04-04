@@ -285,6 +285,7 @@
       position: relative;
       overflow: hidden;
     }
+    #hero .container { width: 100%; }
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1335,6 +1336,7 @@
     /* ===== RESPONSIVE ===== */
     @media (max-width: 1024px) {
       .hero-grid { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+      .hero-grid > * { min-width: 0; }
       .hero-sub { margin: 0 auto 36px; }
       .hero-actions { justify-content: center; }
       .hero-stats { justify-content: center; }
@@ -1346,7 +1348,7 @@
     @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
       .contact-card { padding: 28px 20px; }
-      .hero-stats { gap: 24px; }
+      .hero-stats { gap: 18px; flex-wrap: wrap; justify-content: center; }
       .contact-socials { flex-wrap: wrap; }
       .exp-timeline::before { left: 20px; }
     }
