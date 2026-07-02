@@ -829,19 +829,26 @@
     #projects { padding: 120px 0; }
     .bento-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-template-rows: auto;
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+      grid-auto-rows: 1fr;
     }
     .bento-item {
-      background: var(--surface);
+      background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 0;
       transition: all var(--transition);
       position: relative;
       overflow: hidden;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      height: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+      backdrop-filter: blur(10px);
     }
     .bento-item:hover {
       border-color: var(--border2);
@@ -857,11 +864,25 @@
       transition: opacity 0.4s;
     }
     .bento-item:hover::after { opacity: 1; }
-    .bento-item-1 { grid-column: 1 / 8; }
-    .bento-item-2 { grid-column: 8 / 13; }
-    .bento-item-3 { grid-column: 1 / 5; }
-    .bento-item-4 { grid-column: 5 / 13; }
-    .bento-item-5 { grid-column: 1 / 13; }
+    .bento-item-1,
+    .bento-item-2,
+    .bento-item-3,
+    .bento-item-4 {
+      grid-column: span 1;
+    }
+    .bento-item-5 {
+      grid-column: 1 / -1;
+    }
+    .project-card-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 20px 24px 24px;
+    }
+    .project-card-content .project-tech {
+      margin-top: auto;
+      margin-bottom: 14px;
+    }
 
     .bento-top {
       display: flex;
@@ -940,9 +961,9 @@
       margin-top: 1px;
     }
     .project-visual {
-      height: 140px;
-      border-radius: 10px;
-      margin-bottom: 20px;
+      height: 220px;
+      border-radius: 14px;
+      margin-bottom: 0;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -951,6 +972,16 @@
       font-size: 0.75rem;
       font-family: var(--font-mono);
       color: var(--text3);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-item-5 {
+        grid-column: span 1;
+      }
     }
 
     /* Attend zone mockup */
@@ -969,6 +1000,15 @@
     .pv-ecom {
       background: linear-gradient(135deg, rgba(244,114,182,0.1), rgba(196,181,253,0.08));
       border: 1px solid rgba(244,114,182,0.15);
+    }
+
+    @media (max-width: 900px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-item-5 {
+        grid-column: auto;
+      }
     }
 
     .mockup-phones {
@@ -1675,7 +1715,7 @@
         <!-- Project 1: AttendZone -->
         <div class="bento-item bento-item-1 reveal" onclick="openModal('attendzone')" style="padding:0;overflow:hidden;">
           <div class="project-visual pv-attend" style="position:relative;width:100%;height:220px;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0;">
-            <img src="attendzone/image.png" alt="AttendZone Home Screen" style="width:100%;height:100%;object-fit:contain;object-position:center;" loading="lazy" />
+            <img src="attendzone/image.png" alt="AttendZone Home Screen" style="width:100%;height:100%;object-fit:cover;object-position:center;" loading="lazy" />
             <div style="position:absolute;top:12px;left:12px;">
               <div class="project-emoji" style="background: rgba(124,106,240,0.1); border: 1px solid rgba(124,106,240,0.2);">🎯</div>
             </div>
@@ -1688,7 +1728,7 @@
               <span style="padding:3px 8px;border-radius:999px;background:rgba(0,0,0,0.55);color:#fff;font-size:0.66rem;font-family:var(--font-mono);">Flutter</span>
             </div>
           </div>
-          <div style="padding:20px 24px 24px;">
+          <div class="project-card-content">
           <h3 class="project-title">AttendZone</h3>
           <p class="project-desc">Secure attendance platform using facial recognition + IP validation. Automated reporting via Notion API.</p>
           <div class="project-tech">
@@ -1724,7 +1764,7 @@
             </div>
           </div>
           <!-- Content -->
-          <div style="padding:20px 24px 24px;">
+          <div class="project-card-content">
             <h3 class="project-title" style="margin-bottom:6px;">Ferti Optimizer</h3>
             <p class="project-desc" style="margin-bottom:14px;">Real-time IoT monitoring for soil & environment — sensors, live charts, AI chat, motor control, and Gemini-powered optimization.</p>
             <div class="project-tech" style="margin-bottom:12px;">
@@ -1746,7 +1786,7 @@
         <!-- Project 3: MultiFirmware Tool -->
         <div class="bento-item bento-item-3 reveal reveal-delay-2" onclick="openModal('mft')" style="padding:0;overflow:hidden;">
           <div class="project-visual" style="position:relative;width:100%;height:220px;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0;">
-            <img src="MFT/image.png" alt="MultiFirmware Tool" style="width:100%;height:100%;object-fit:contain;object-position:center;" loading="lazy" />
+            <img src="MFT/image.png" alt="MultiFirmware Tool" style="width:100%;height:100%;object-fit:cover;object-position:center;" loading="lazy" />
             <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px;">
               <span style="padding:4px 10px;border-radius:999px;background:rgba(34,211,238,0.9);color:#fff;font-size:0.7rem;font-family:var(--font-mono);font-weight:600;backdrop-filter:blur(8px);">⚡ MFT</span>
               <span style="padding:4px 10px;border-radius:999px;background:rgba(0,0,0,0.6);color:#fff;font-size:0.7rem;font-family:var(--font-mono);backdrop-filter:blur(8px);">ESP32 + CH5xx</span>
@@ -1755,7 +1795,7 @@
               <div class="bento-link">↗</div>
             </div>
           </div>
-          <div style="padding:20px 24px 24px;">
+          <div class="project-card-content">
             <h3 class="project-title">MultiFirmware-Tool</h3>
             <p class="project-desc">A modular command-line firmware flashing station for ESP32 and WCH CH5xx devices, designed for production and lab workflows.</p>
             <div class="project-tech">
@@ -1776,7 +1816,7 @@
         <!-- Project 4: E-Commerce -->
         <div class="bento-item bento-item-4 reveal reveal-delay-3" onclick="openModal('ecom')" style="padding:0;overflow:hidden;">
           <div class="project-visual pv-ecom" style="position:relative;width:100%;height:220px;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0;">
-            <img src="EIO/image.png" alt="Electronics E-Commerce App" style="width:100%;height:100%;object-fit:contain;object-position:center;" loading="lazy" />
+            <img src="EIO/image.png" alt="Electronics E-Commerce App" style="width:100%;height:100%;object-fit:cover;object-position:center;" loading="lazy" />
             <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px;">
               <span style="padding:4px 10px;border-radius:999px;background:rgba(244,114,182,0.9);color:#fff;font-size:0.7rem;font-family:var(--font-mono);font-weight:600;backdrop-filter:blur(8px);">🛒 EIO</span>
               <span style="padding:4px 10px;border-radius:999px;background:rgba(0,0,0,0.6);color:#fff;font-size:0.7rem;font-family:var(--font-mono);backdrop-filter:blur(8px);">Electronics</span>
@@ -1785,7 +1825,7 @@
               <div class="bento-link">↗</div>
             </div>
           </div>
-          <div style="padding:20px 24px 24px;">
+          <div class="project-card-content">
           <h3 class="project-title">Full-Stack E-Commerce App</h3>
           <p class="project-desc">Production-ready electronics e-commerce application with auth, cart management, real-time updates, and scalable MongoDB schema design for products and orders.</p>
           <div class="project-tech">
@@ -1799,6 +1839,35 @@
             <li>Real-time cart updates & order tracking</li>
             <li>Scalable MongoDB schema for products & orders</li>
           </ul>
+          </div>
+        </div>
+
+        <!-- Project 5: Hermes Overlay -->
+        <div class="bento-item bento-item-5 reveal reveal-delay-4" onclick="openModal('hermes')" style="padding:0;overflow:hidden;">
+          <div class="project-visual" style="position:relative;width:100%;height:220px;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0;">
+            <img src="Hermes_overlay/normal_mode_full_view.png" alt="Hermes Overlay in full view" style="width:100%;height:100%;object-fit:cover;object-position:center;" loading="lazy" />
+            <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px;">
+              <span style="padding:4px 10px;border-radius:999px;background:rgba(251,146,60,0.9);color:#fff;font-size:0.7rem;font-family:var(--font-mono);font-weight:600;backdrop-filter:blur(8px);">🪟 Overlay</span>
+              <span style="padding:4px 10px;border-radius:999px;background:rgba(0,0,0,0.6);color:#fff;font-size:0.7rem;font-family:var(--font-mono);backdrop-filter:blur(8px);">🧠 AI</span>
+            </div>
+            <div style="position:absolute;top:10px;right:12px;display:flex;gap:6px;">
+              <div class="bento-link">↗</div>
+            </div>
+          </div>
+          <div class="project-card-content">
+            <h3 class="project-title">Hermes Overlay</h3>
+            <p class="project-desc">A polished desktop overlay experience with compact/full layouts, hotkey controls, and flexible personalization options designed to streamline everyday interactions.</p>
+            <div class="project-tech">
+              <span class="tech-tag">Overlay UI</span>
+              <span class="tech-tag">Hotkeys</span>
+              <span class="tech-tag">Customization</span>
+              <span class="tech-tag">Window Modes</span>
+            </div>
+            <ul class="project-features">
+              <li>Switch between compact and full-view layouts effortlessly</li>
+              <li>Customize echo, window behavior, and shortcuts</li>
+              <li>Focused, polished experience for daily desktop workflows</li>
+            </ul>
           </div>
         </div>
 
@@ -1999,10 +2068,10 @@
   <div class="toast" id="toast">✓ Message sent! I'll respond within 24 hours.</div>
 
   <!-- Modal -->
-  <div id="modal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.7);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px;" onclick="closeModal(event)">
-    <div style="background:var(--surface);border:1px solid var(--border2);border-radius:24px;max-width:560px;width:100%;padding:36px;position:relative;max-height:80vh;overflow-y:auto;" onclick="e=>e.stopPropagation()">
-      <button onclick="document.getElementById('modal').style.display='none'" style="position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;">✕</button>
-      <div id="modal-content"></div>
+  <div id="modal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.72);backdrop-filter:blur(16px);align-items:center;justify-content:center;padding:20px;" onclick="closeModal(event)">
+    <div style="background:linear-gradient(145deg, rgba(9,10,18,0.96), rgba(16,18,28,0.94));border:1px solid var(--border2);border-radius:28px;max-width:980px;width:100%;padding:0;position:relative;max-height:88vh;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.35);" onclick="e=>e.stopPropagation()">
+      <button onclick="document.getElementById('modal').style.display='none'" style="position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:12px;border:1px solid var(--border2);background:rgba(255,255,255,0.05);color:var(--text2);font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;">✕</button>
+      <div id="modal-content" style="padding:28px;max-height:88vh;overflow-y:auto;"></div>
     </div>
   </div>
 
@@ -2291,6 +2360,37 @@
           { src: 'MFT/image.png', label: 'MultiFirmware Tool' },
         ],
         repo: 'https://github.com/jijinjebanesh'
+      },
+      hermes: {
+        emoji: '🪟', color: 'rgba(251,146,60,0.1)', borderColor: 'rgba(251,146,60,0.2)',
+        title: 'Hermes Overlay',
+        subtitle: 'System-wide AI operating layer for Windows',
+        desc: 'Hermes Overlay is a lightweight, always-available AI assistant that appears over any app through a global shortcut. Instead of forcing users to open a browser or switch tabs, it turns AI into an ambient desktop layer for coding, writing, research, and day-to-day productivity.',
+        stack: ['Windows Overlay', 'Local AI Gateway', 'NVIDIA NIM', 'Cloudflare AI', 'Streaming UI', 'Provider Routing'],
+        features: [
+          'Global shortcut access from any application without interrupting the current workflow',
+          'Double clap to wake up the overlay instantly for hands-free activation',
+          'Echo mode support for a more conversational AI interaction experience',
+          'Supports local and cloud AI providers, including NVIDIA NIM and OpenAI-compatible endpoints',
+          'Streaming responses for a faster, more conversational experience',
+          'Minimal floating UI designed to stay out of the way while preserving focus',
+          'Silent startup and background operation for a polished Windows-native experience',
+          'Built to reduce context switching and make AI feel like part of the OS instead of a separate app',
+        ],
+        screenshots: [
+          { src: 'Hermes_overlay/normal_mode.png', label: 'Normal Mode' },
+          { src: 'Hermes_overlay/normal_mode_full_view.png', label: 'Normal Mode Full View' },
+          { src: 'Hermes_overlay/compact_mode.png', label: 'Compact Mode' },
+          { src: 'Hermes_overlay/compact_mode_full_view.png', label: 'Compact Mode Full View' },
+          { src: 'Hermes_overlay/echo_mode_normal_view.png', label: 'Echo Mode Normal View' },
+          { src: 'Hermes_overlay/echo_mode_compact_view.png', label: 'Echo Mode Compact View' },
+          { src: 'Hermes_overlay/echo_mode_cmpact_full_view.png', label: 'Echo Mode Compact Full View' },
+          { src: 'Hermes_overlay/echo_mode_settings.png', label: 'Echo Mode Settings' },
+          { src: 'Hermes_overlay/General_customization.png', label: 'General Customization' },
+          { src: 'Hermes_overlay/Hotkey_customization.png', label: 'Hotkey Customization' },
+          { src: 'Hermes_overlay/window_preference.png', label: 'Window Preference' },
+        ],
+        repo: 'https://github.com/jijinjebanesh'
       }
     };
 
@@ -2303,64 +2403,81 @@
       const gallery = d.screenshots && d.screenshots.length ? d.screenshots : d.gifs;
       if (gallery && gallery.length) {
         gifHtml = `
-          <div style="margin-bottom:20px;">
-            <div style="font-size:0.75rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;font-family:var(--font-mono);">App Screens</div>
-            <!-- Main media viewer -->
-            <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border2);background:var(--bg3);margin-bottom:10px;">
-              <img id="ferti-gif-main" src="${gallery[0].src}" alt="${gallery[0].label}"
-                style="width:100%;height:260px;object-fit:contain;display:block;background:#111;" loading="lazy" />
-              <div id="ferti-gif-label" style="position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,0.7));font-size:0.78rem;font-family:var(--font-mono);color:#fff;font-weight:500;">${gallery[0].label}</div>
+          <div style="padding:20px;border-radius:22px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+              <div style="font-size:0.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.14em;font-family:var(--font-mono);">Project Preview</div>
+              <div style="font-size:0.78rem;color:var(--text2);font-family:var(--font-mono);">${gallery.length} screenshots</div>
             </div>
-            <!-- Thumbnail strip -->
-            <div style="display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;">
+            <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border2);background:linear-gradient(135deg, rgba(8,8,16,0.95), rgba(22,22,36,0.92));margin-bottom:12px;">
+              <img id="project-main-media" src="${gallery[0].src}" alt="${gallery[0].label}"
+                style="width:100%;height:320px;object-fit:contain;display:block;background:radial-gradient(circle at top, rgba(124,106,240,0.16), transparent 62%), #0b0d13;" loading="lazy" />
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.16) 60%, rgba(0,0,0,0.7) 100%);pointer-events:none;"></div>
+              <div id="project-media-label" style="position:absolute;bottom:0;left:0;right:0;padding:12px 14px;background:linear-gradient(transparent, rgba(0,0,0,0.72));font-size:0.8rem;font-family:var(--font-mono);color:#fff;font-weight:600;letter-spacing:0.02em;">${gallery[0].label}</div>
+            </div>
+            <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;">
               ${gallery.map((g, i) => `
-                <div onclick="selectGif('${g.src}','${g.label}')"
-                  style="flex-shrink:0;width:70px;height:52px;border-radius:8px;overflow:hidden;border:2px solid ${i===0?'var(--green)':'var(--border)'};cursor:pointer;transition:border-color .2s;background:var(--bg3);"
-                  onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='${i===0?'var(--green)':'var(--border)'}'"
+                <button type="button" onclick="selectGif('${g.src}','${g.label}', ${i})"
+                  style="flex-shrink:0;width:78px;height:58px;border-radius:10px;overflow:hidden;border:${i===0?'2px solid var(--accent)':'1px solid var(--border2)'};cursor:pointer;transition:all .2s ease;background:var(--bg3);padding:0;"
                   id="thumb-${i}">
-                  <img src="${g.src}" alt="${g.label}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
-                </div>
+                  <img src="${g.src}" alt="${g.label}" style="width:100%;height:100%;object-fit:cover;object-position:center;" loading="lazy" />
+                </button>
               `).join('')}
             </div>
           </div>`;
       }
 
       document.getElementById('modal-content').innerHTML = `
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
-          <div style="width:52px;height:52px;border-radius:14px;background:${d.color};border:1px solid ${d.borderColor};display:flex;align-items:center;justify-content:center;font-size:1.5rem;">${d.emoji}</div>
-          <div>
-            <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;color:var(--text);margin-bottom:3px;">${d.title}</h3>
-            <div style="font-size:0.8rem;color:var(--accent2);font-family:var(--font-mono);">${d.subtitle}</div>
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div style="padding:24px 24px 22px;border-radius:22px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(135deg, rgba(124,106,240,0.12), rgba(34,211,238,0.08));box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="width:56px;height:56px;border-radius:16px;background:${d.color};border:1px solid ${d.borderColor};display:flex;align-items:center;justify-content:center;font-size:1.6rem;">${d.emoji}</div>
+                <div>
+                  <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;letter-spacing:-0.02em;color:var(--text);margin-bottom:3px;">${d.title}</h3>
+                  <div style="font-size:0.82rem;color:var(--accent2);font-family:var(--font-mono);">${d.subtitle}</div>
+                </div>
+              </div>
+              <div style="padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.05);font-size:0.72rem;font-family:var(--font-mono);font-weight:700;letter-spacing:0.14em;color:var(--text2);">PROJECT CASE STUDY</div>
+            </div>
           </div>
-        </div>
-        ${gifHtml}
-        <p style="font-size:0.9rem;color:var(--text2);line-height:1.7;margin-bottom:20px;">${d.desc}</p>
-        <div style="margin-bottom:20px;">
-          <div style="font-size:0.75rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;font-family:var(--font-mono);">Tech Stack</div>
-          <div style="display:flex;flex-wrap:wrap;gap:7px;">
-            ${d.stack.map(s=>`<span class="tech-tag">${s}</span>`).join('')}
+          ${gifHtml}
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+            <div style="padding:18px 18px 16px;border-radius:18px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.025);">
+              <div style="font-size:0.74rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.14em;margin-bottom:10px;font-family:var(--font-mono);">Overview</div>
+              <p style="font-size:0.94rem;color:var(--text2);line-height:1.7;">${d.desc}</p>
+            </div>
+            <div style="padding:18px 18px 16px;border-radius:18px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.025);">
+              <div style="font-size:0.74rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.14em;margin-bottom:10px;font-family:var(--font-mono);">Tech Stack</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${d.stack.map(s=>`<span class="tech-tag">${s}</span>`).join('')}
+              </div>
+            </div>
           </div>
-        </div>
-        <div>
-          <div style="font-size:0.75rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;font-family:var(--font-mono);">Key Features</div>
-          <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;">
-            ${d.features.map(f=>`<li style="font-size:0.875rem;color:var(--text2);display:flex;gap:10px;line-height:1.6;"><span style="color:var(--accent2);flex-shrink:0;">→</span>${f}</li>`).join('')}
-          </ul>
-        </div>
-        <div style="margin-top:24px;display:flex;gap:10px;">
-          <a href="${d.repo}" target="_blank" style="flex:1;padding:11px;background:var(--accent);color:#fff;border-radius:10px;text-align:center;font-size:0.875rem;font-weight:600;transition:all .3s;" onmouseover="this.style.background='var(--accent2)'" onmouseout="this.style.background='var(--accent)'">View on GitHub →</a>
+          <div style="padding:18px 18px 16px;border-radius:18px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.025);">
+            <div style="font-size:0.74rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.14em;margin-bottom:10px;font-family:var(--font-mono);">Key Highlights</div>
+            <ul style="list-style:none;display:grid;gap:10px;">
+              ${d.features.map(f=>`<li style="font-size:0.92rem;color:var(--text2);display:flex;gap:10px;line-height:1.6;"><span style="color:var(--accent2);flex-shrink:0;font-weight:700;">✦</span>${f}</li>`).join('')}
+            </ul>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <a href="${d.repo}" target="_blank" style="padding:12px 16px;background:linear-gradient(135deg, var(--accent), var(--accent2));color:#fff;border-radius:12px;text-align:center;font-size:0.9rem;font-weight:700;transition:all .3s;box-shadow:0 12px 30px rgba(124,106,240,0.22);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 16px 34px rgba(124,106,240,0.32)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 12px 30px rgba(124,106,240,0.22)'">View Project →</a>
+          </div>
         </div>
       `;
+
       const modal = document.getElementById('modal');
       modal.style.display = 'flex';
       requestAnimationFrame(() => { modal.style.opacity = '1'; });
     }
 
-    function selectGif(src, label) {
-      const main = document.getElementById('ferti-gif-main');
-      const lbl = document.getElementById('ferti-gif-label');
+    function selectGif(src, label, index) {
+      const main = document.getElementById('project-main-media');
+      const lbl = document.getElementById('project-media-label');
       if (main) { main.src = src; }
       if (lbl) { lbl.textContent = label; }
+      document.querySelectorAll('[id^="thumb-"]').forEach((thumb, i) => {
+        thumb.style.border = i === index ? '2px solid var(--accent)' : '1px solid var(--border2)';
+      });
     }
     function closeModal(e) {
       if (e.target === document.getElementById('modal')) {
